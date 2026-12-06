@@ -14,6 +14,7 @@ on:
   push:
     tags:
       - '*.*.*'
+  workflow_dispatch: # first publish of the current version without a tag
 
 jobs:
   publish:
@@ -34,6 +35,9 @@ jobs:
       - name: Release
         run: |
           [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          npm run release
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then npm run release; exit 0; fi
+          v=$(node -p "require('./package.json').version")
+          if npm view "n8n-nodes-delemin@$v" version > /dev/null 2>&1; then echo "n8n-nodes-delemin@$v is on npm"; exit 0; fi
+          npm run build && npm publish --provenance --access public
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
