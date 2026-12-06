@@ -38,6 +38,6 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then npm run release; exit 0; fi
           v=$(node -p "require('./package.json').version")
           if npm view "n8n-nodes-delemin@$v" version > /dev/null 2>&1; then echo "n8n-nodes-delemin@$v is on npm"; exit 0; fi
-          npm run build && npm publish --provenance --access public
+          npm run build && npm publish --provenance --access public --ignore-scripts # prepublishOnly (n8n-node prerelease) refuses a publish outside `npm run release`
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
