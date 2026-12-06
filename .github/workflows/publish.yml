@@ -14,7 +14,9 @@ on:
   push:
     tags:
       - '*.*.*'
-  workflow_dispatch: # first publish of the current version without a tag
+    branches: [main]
+    paths: [package.json] # a version tag, or a version bump on main, publishes it (like delemin-js)
+  workflow_dispatch: # publish the current version by hand
 
 jobs:
   publish:
