@@ -1,0 +1,39 @@
+# Publishes n8n-nodes-delemin to npm with a provenance statement on every version tag (e.g. 1.0.1), as n8n requires for
+# verified community nodes since 1 May 2026 (from n8n's n8n-nodes-starter). A tag is made by `npm run release`, which
+# lints, builds, bumps the version, commits, tags and pushes.
+#
+# Authentication – one of:
+#   A. npm Trusted Publishing (recommended): npmjs.com → n8n-nodes-delemin → Settings → Trusted publishing → GitHub Actions:
+#      owner delemin-dk, repository n8n-nodes-delemin, workflow publish.yml, no environment. Leave NPM_TOKEN unset.
+#   B. A granular npm token with publish rights to this package in the repository secret NPM_TOKEN.
+# The job runs only when the repository variable NPM_PUBLISH is "true".
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    if: vars.NPM_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm test
+      - name: Release
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

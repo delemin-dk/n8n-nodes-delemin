@@ -1,0 +1,68 @@
+{
+	"name": "n8n-nodes-delemin",
+	"version": "1.0.0",
+	"description": "delemin for n8n: official data on Danish companies – register details, annual accounts and events – with one-click sign-in (Log ind med delemin).",
+	"license": "MIT",
+	"homepage": "https://delemin.com/integrationer/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"delemin",
+		"cvr",
+		"denmark",
+		"danish companies",
+		"company data",
+		"annual reports"
+	],
+	"author": {
+		"name": "delemin.tech_ ApS",
+		"email": "jkr@delemin.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/delemin-dk/n8n-nodes-delemin.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "node --test test/*.test.mjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/**/*.tsbuildinfo",
+		"!dist/**/*.map"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/DeleminOAuth2Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Delemin/Delemin.node.js",
+			"dist/nodes/DeleminTrigger/DeleminTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.4.3",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "20.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"bugs": {
+		"url": "https://github.com/delemin-dk/n8n-nodes-delemin/issues"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"node": "n8n-nodes-delemin.delemin",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Sales"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://www.npmjs.com/package/n8n-nodes-delemin#install" }
+		],
+		"primaryDocumentation": [{ "url": "https://delemin.com/developers/docs" }]
+	}
+}
