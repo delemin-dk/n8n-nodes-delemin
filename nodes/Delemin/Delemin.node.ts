@@ -2,7 +2,7 @@ import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from '
 
 /**
  * delemin – official data on Danish companies through deleminAPI (https://delemin.com/api/v1), signed in with
- * »Log ind med delemin« (credential delemin OAuth2 API). Declarative: every operation is one REST call; the answer's `data`
+ * »Log ind med delemin« (credential Delemin OAuth2 API). Declarative: every operation is one REST call; the answer's `data`
  * envelope is unwrapped so each item is the company, a search hit, a statement year or an event.
  * Credits: a look-up costs 2 credits and a search 5 on Pro and Team; free accounts count calls in their monthly quota.
  */

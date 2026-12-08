@@ -7,7 +7,7 @@ deleminAPI, with one-click sign-in. No API key to copy, no client id or secret t
 
 1. In n8n: **Settings → Community nodes → Install**, type `n8n-nodes-delemin`, tick the acknowledgement and click **Install**.
    (Self-hosted with the CLI: `npm install n8n-nodes-delemin` in `~/.n8n/nodes`, then restart n8n.)
-2. Add the **delemin** node to a workflow, choose **Create new credential** (»delemin OAuth2 API«) and click
+2. Add the **delemin** node to a workflow, choose **Create new credential** (»Delemin OAuth2 API«) and click
    **Connect my account**.
 3. Sign in to delemin and click **Tillad** / **Allow**. That is all – the connection renews itself.
 
@@ -33,7 +33,7 @@ Each delivery is checked against delemin's signature (`x-delemin-signature`, HMA
 the workflow runs. Webhooks are part of Pro (3) and Team (20), and n8n must be reachable from the internet over https.
 
 For anything else in deleminAPI, use n8n's **HTTP Request** node with the same credential (Authentication → Predefined
-credential type → delemin OAuth2 API) and the endpoints in https://delemin.com/api/v1/openapi.json.
+credential type → Delemin OAuth2 API) and the endpoints in https://delemin.com/api/v1/openapi.json.
 
 ## How the sign-in works
 

@@ -18,8 +18,8 @@ export class DeleminOAuth2Api implements ICredentialType {
 
 	extends = ['oAuth2Api'];
 
-	// eslint-disable-next-line n8n-nodes-base/cred-class-field-display-name-miscased -- the brand »delemin« is always lower case
-	displayName = 'delemin OAuth2 API';
+	// n8n's verification scanner ignores eslint-disable comments, so the credential name is in title case (n8n's rule)
+	displayName = 'Delemin OAuth2 API';
 
 	// the sun stands on its own colours, so one drawing serves both themes
 	icon: Icon = { light: 'file:../icons/delemin.svg', dark: 'file:../icons/delemin.svg' };

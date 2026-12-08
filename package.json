@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-delemin",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "delemin for n8n: official data on Danish companies – register details, annual accounts and events – with one-click sign-in (Log ind med delemin).",
 	"license": "MIT",
 	"homepage": "https://delemin.com/integrationer/n8n",
